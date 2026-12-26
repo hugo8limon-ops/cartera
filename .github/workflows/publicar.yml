@@ -1,0 +1,34 @@
+name: Publicar y actualizar precios
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 6-21 * * 1-5'
+    - cron: '7 9 * * 0,6'
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/precios.mjs
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      # GitHub apaga las tareas programadas tras 60 días sin actividad: una marca al mes lo evita.
+      - run: |
+          M=$(date +%Y-%m)
+          if [ "$(cat .github/activo 2>/dev/null)" != "$M" ]; then
+            echo "$M" > .github/activo
+            git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git add .github/activo; git commit -m "Marca mensual de actividad"; git push || true
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public }
+      - id: d
+        uses: actions/deploy-pages@v4

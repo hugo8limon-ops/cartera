@@ -1,0 +1,17 @@
+{
+  "name": "mis-inversiones",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build": "esbuild src/ring.js --bundle --minify --format=esm --outfile=public/ring.js"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^6.0.0",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,415 @@
+[
+ {
+  "symbol": "LS:1045625",
+  "name": "Vanguard FTSE All-World UCITS ETF USD Accumulation",
+  "type": "ETF",
+  "code": "IE00BK5BQT80",
+  "alias": "VWCE"
+ },
+ {
+  "symbol": "LS:514850",
+  "name": "Vanguard FTSE All-World UCITS ETF",
+  "type": "ETF",
+  "code": "IE00B3RBWM25",
+  "alias": "VWRL"
+ },
+ {
+  "symbol": "LS:44039",
+  "name": "iShares Core MSCI World UCITS ETF USD (Acc)",
+  "type": "ETF",
+  "code": "IE00B4L5Y983",
+  "alias": "IWDA EUNL"
+ },
+ {
+  "symbol": "LS:42965",
+  "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
+  "type": "ETF",
+  "code": "IE00B5BMR087",
+  "alias": "CSPX SXR8 SP500"
+ },
+ {
+  "symbol": "LS:1045562",
+  "name": "Vanguard S&P 500 UCITS ETF USD Accumulation",
+  "type": "ETF",
+  "code": "IE00BFMXXD54",
+  "alias": "VUAA SP500"
+ },
+ {
+  "symbol": "LS:299020",
+  "name": "Vanguard S&P 500 UCITS ETF",
+  "type": "ETF",
+  "code": "IE00B3XXRP09",
+  "alias": "VUSA SP500"
+ },
+ {
+  "symbol": "LS:49598",
+  "name": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+  "type": "ETF",
+  "code": "IE00BKM4GZ66",
+  "alias": "EIMI IS3N emergentes"
+ },
+ {
+  "symbol": "LS:48380",
+  "name": "iShares NASDAQ 100 UCITS ETF USD (Acc)",
+  "type": "ETF",
+  "code": "IE00B53SZB19",
+  "alias": "CNDX SXRV"
+ },
+ {
+  "symbol": "LS:42674",
+  "name": "Invesco EQQQ NASDAQ-100 UCITS ETF",
+  "type": "ETF",
+  "code": "IE0032077012",
+  "alias": "EQQQ"
+ },
+ {
+  "symbol": "LS:270966",
+  "name": "iShares MSCI All Country World UCITS ETF USD Acc",
+  "type": "ETF",
+  "code": "IE00B6R52259",
+  "alias": "IUSQ"
+ },
+ {
+  "symbol": "LS:322369",
+  "name": "iShares Physical Metals plc - iShares Physical Gold ETC",
+  "type": "ETF",
+  "code": "IE00B4ND3602",
+  "alias": "oro gold"
+ },
+ {
+  "symbol": "LS:688492",
+  "name": "iShares MSCI World Small Cap UCITS ETF USD (Acc)",
+  "type": "ETF",
+  "code": "IE00BF4RFH31",
+  "alias": "IUSN"
+ },
+ {
+  "symbol": "LS:3122631",
+  "name": "Amundi Core MSCI World UCITS ETF Acc",
+  "type": "ETF",
+  "code": "IE000BI8OT95",
+  "alias": "WEBN MWRD"
+ },
+ {
+  "symbol": "LS:889452",
+  "name": "State Street SPDR MSCI World UCITS ETF",
+  "type": "ETF",
+  "code": "IE00BFY0GT14",
+  "alias": "SPPW"
+ },
+ {
+  "symbol": "LS:288757",
+  "name": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+  "type": "ETF",
+  "code": "LU0908500753",
+  "alias": "MEUD europa"
+ },
+ {
+  "symbol": "0P0001CLDK.F",
+  "name": "Fidelity MSCI World Index EUR P Acc",
+  "type": "MUTUALFUND",
+  "code": "IE00BYX5NX33",
+  "alias": ""
+ },
+ {
+  "symbol": "0P0001CLDM.F",
+  "name": "Fidelity S&P 500 Index EUR P Acc",
+  "type": "MUTUALFUND",
+  "code": "IE00BYX5MX67",
+  "alias": ""
+ },
+ {
+  "symbol": "0P0001CJGK.F",
+  "name": "Fidelity MSCI Emerg Mkts Indx EUR P Acc",
+  "type": "MUTUALFUND",
+  "code": "IE00BYX5M476",
+  "alias": ""
+ },
+ {
+  "symbol": "0P00000RQC.F",
+  "name": "Vanguard Global Stock Index Inv EUR Acc",
+  "type": "MUTUALFUND",
+  "code": "IE00B03HCZ61",
+  "alias": ""
+ },
+ {
+  "symbol": "0P00000WLG.F",
+  "name": "Vanguard Glb Stk Idx € Acc",
+  "type": "MUTUALFUND",
+  "code": "IE00B03HD191",
+  "alias": ""
+ },
+ {
+  "symbol": "0P00000SUJ.F",
+  "name": "Vanguard U.S. 500 Stk Idx € Acc",
+  "type": "MUTUALFUND",
+  "code": "IE0032126645",
+  "alias": ""
+ },
+ {
+  "symbol": "0P00012I6A.F",
+  "name": "Vanguard Em Mkts Stk Idx € Acc",
+  "type": "MUTUALFUND",
+  "code": "IE0031786696",
+  "alias": ""
+ },
+ {
+  "symbol": "0P0001XF40.F",
+  "name": "iShares Dev Wld Idx (IE) S Acc EUR",
+  "type": "MUTUALFUND",
+  "code": "IE000ZYRH0Q7",
+  "alias": ""
+ },
+ {
+  "symbol": "0P00012PP6.F",
+  "name": "Amundi IS MSCI World AE-C",
+  "type": "MUTUALFUND",
+  "code": "LU0996182563",
+  "alias": ""
+ },
+ {
+  "symbol": "LS:41780",
+  "name": "Apple Inc.",
+  "type": "EQUITY",
+  "code": "US0378331005",
+  "alias": "AAPL"
+ },
+ {
+  "symbol": "LS:42026",
+  "name": "Microsoft Corporation",
+  "type": "EQUITY",
+  "code": "US5949181045",
+  "alias": "MSFT"
+ },
+ {
+  "symbol": "LS:43763",
+  "name": "NVIDIA Corporation",
+  "type": "EQUITY",
+  "code": "US67066G1040",
+  "alias": "NVDA"
+ },
+ {
+  "symbol": "LS:41786",
+  "name": "Amazon.com, Inc.",
+  "type": "EQUITY",
+  "code": "US0231351067",
+  "alias": "AMZN"
+ },
+ {
+  "symbol": "LS:162465",
+  "name": "ALPHABET INC.CL.A DL-,001",
+  "type": "EQUITY",
+  "code": "US02079K3059",
+  "alias": ""
+ },
+ {
+  "symbol": "LS:41765",
+  "name": "Meta Platforms, Inc.",
+  "type": "EQUITY",
+  "code": "US30303M1027",
+  "alias": "META"
+ },
+ {
+  "symbol": "LS:41933",
+  "name": "Tesla, Inc.",
+  "type": "EQUITY",
+  "code": "US88160R1014",
+  "alias": "TSLA"
+ },
+ {
+  "symbol": "LS:41807",
+  "name": "Berkshire Hathaway Inc.",
+  "type": "EQUITY",
+  "code": "US0846707026",
+  "alias": "BRK-B"
+ },
+ {
+  "symbol": "LS:41756",
+  "name": "JPMorgan Chase & Co.",
+  "type": "EQUITY",
+  "code": "US46625H1005",
+  "alias": "JPM"
+ },
+ {
+  "symbol": "LS:46382",
+  "name": "Visa Inc.",
+  "type": "EQUITY",
+  "code": "US92826C8394",
+  "alias": "V"
+ },
+ {
+  "symbol": "LS:42563",
+  "name": "The Coca-Cola Company",
+  "type": "EQUITY",
+  "code": "US1912161007",
+  "alias": "KO"
+ },
+ {
+  "symbol": "LS:41939",
+  "name": "Netflix, Inc.",
+  "type": "EQUITY",
+  "code": "US64110L1061",
+  "alias": "NFLX"
+ },
+ {
+  "symbol": "LS:41789",
+  "name": "Advanced Micro Devices, Inc.",
+  "type": "EQUITY",
+  "code": "US0079031078",
+  "alias": "AMD"
+ },
+ {
+  "symbol": "LS:604621",
+  "name": "Broadcom Inc.",
+  "type": "EQUITY",
+  "code": "US11135F1012",
+  "alias": "AVGO"
+ },
+ {
+  "symbol": "LS:1241119",
+  "name": "Palantir Technologies Inc.",
+  "type": "EQUITY",
+  "code": "US69608A1088",
+  "alias": "PLTR"
+ },
+ {
+  "symbol": "LS:43844",
+  "name": "The Walt Disney Company",
+  "type": "EQUITY",
+  "code": "US2546871060",
+  "alias": "DIS"
+ },
+ {
+  "symbol": "LS:42410",
+  "name": "McDonald's Corporation",
+  "type": "EQUITY",
+  "code": "US5801351017",
+  "alias": "MCD"
+ },
+ {
+  "symbol": "LS:43358",
+  "name": "Johnson & Johnson",
+  "type": "EQUITY",
+  "code": "US4781601046",
+  "alias": "JNJ"
+ },
+ {
+  "symbol": "LS:43649",
+  "name": "The Procter & Gamble Company",
+  "type": "EQUITY",
+  "code": "US7427181091",
+  "alias": "PG"
+ },
+ {
+  "symbol": "LS:53213",
+  "name": "Costco Wholesale Corporation",
+  "type": "EQUITY",
+  "code": "US22160K1051",
+  "alias": "COST"
+ },
+ {
+  "symbol": "LS:1423488",
+  "name": "Coinbase Global, Inc.",
+  "type": "EQUITY",
+  "code": "US19260Q1076",
+  "alias": "COIN"
+ },
+ {
+  "symbol": "LS:45299",
+  "name": "ASML Holding N.V.",
+  "type": "EQUITY",
+  "code": "NL0010273215",
+  "alias": "ASML.AS"
+ },
+ {
+  "symbol": "LS:41543",
+  "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+  "type": "EQUITY",
+  "code": "FR0000121014",
+  "alias": "MC.PA"
+ },
+ {
+  "symbol": "LS:34313",
+  "name": "SAP SE",
+  "type": "EQUITY",
+  "code": "DE0007164600",
+  "alias": "SAP.DE"
+ },
+ {
+  "symbol": "LS:34301",
+  "name": "Siemens Aktiengesellschaft",
+  "type": "EQUITY",
+  "code": "DE0007236101",
+  "alias": "SIE.DE"
+ },
+ {
+  "symbol": "LS:34379",
+  "name": "Allianz SE",
+  "type": "EQUITY",
+  "code": "DE0008404005",
+  "alias": "ALV.DE"
+ },
+ {
+  "symbol": "LS:3031857",
+  "name": "Novo Nordisk A/S",
+  "type": "EQUITY",
+  "code": "DK0062498333",
+  "alias": "NOVO-B.CO"
+ },
+ {
+  "symbol": "LS:57986",
+  "name": "Industria de Diseño Textil, S.A.",
+  "type": "EQUITY",
+  "code": "ES0148396007",
+  "alias": "ITX.MC"
+ },
+ {
+  "symbol": "LS:43022",
+  "name": "Banco Santander, S.A.",
+  "type": "EQUITY",
+  "code": "ES0113900J37",
+  "alias": "SAN.MC"
+ },
+ {
+  "symbol": "LS:47204",
+  "name": "Banco Bilbao Vizcaya Argentaria, S.A.",
+  "type": "EQUITY",
+  "code": "ES0113211835",
+  "alias": "BBVA.MC"
+ },
+ {
+  "symbol": "LS:4900141",
+  "name": "Iberdrola, S.A.",
+  "type": "EQUITY",
+  "code": "ES0144580Y14",
+  "alias": "IBE.MC"
+ },
+ {
+  "symbol": "LS:53840",
+  "name": "Telefónica, S.A.",
+  "type": "EQUITY",
+  "code": "ES0178430E18",
+  "alias": "TEF.MC"
+ },
+ {
+  "symbol": "LS:43052",
+  "name": "Repsol, S.A.",
+  "type": "EQUITY",
+  "code": "ES0173516115",
+  "alias": "REP.MC"
+ },
+ {
+  "symbol": "LS:55490",
+  "name": "CaixaBank, S.A.",
+  "type": "EQUITY",
+  "code": "ES0140609019",
+  "alias": "CABK.MC"
+ },
+ {
+  "symbol": "LS:41924",
+  "name": "Nestlé S.A.",
+  "type": "EQUITY",
+  "code": "CH0038863350",
+  "alias": "NESN.SW"
+ }
+]

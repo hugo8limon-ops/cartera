@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis inversiones</title>
+<meta name="theme-color" content="#090c12">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-title" content="Inversiones">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<p id="notice" role="status" hidden></p>
+<main>
+  <section id="hero" hidden>
+    <canvas id="ring" aria-hidden="true"></canvas>
+    <div id="heroText"></div>
+  </section>
+  <div id="view"><p class="muted">Cargando…</p></div>
+</main>
+<nav aria-label="Secciones">
+  <a href="#/">Inversiones</a>
+  <button class="primary" id="add">Añadir</button>
+  <a href="#/aportaciones">Aportaciones</a>
+</nav>
+
+<dialog id="sheet" aria-labelledby="title">
+  <form id="form" novalidate>
+    <div class="dhead"><h2 id="title"></h2><button type="button" class="text" id="close">Cerrar</button></div>
+    <div id="pick">
+      <input id="q" type="search" autocomplete="off" aria-label="Buscar inversión" placeholder="Nombre o ISIN">
+      <div id="results" aria-live="polite"></div>
+    </div>
+    <div id="fields" hidden>
+      <div class="asset"><span id="aName"></span><button type="button" class="text" id="change">Cambiar</button></div>
+      <fieldset class="seg" id="sides"><legend class="sr">Tipo</legend>
+        <label><input type="radio" name="side" value="buy"><span>He comprado</span></label>
+        <label><input type="radio" name="side" value="sell"><span>He vendido</span></label>
+      </fieldset>
+      <div class="big"><input id="amount" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Dinero en euros"><span aria-hidden="true">€</span></div>
+      <div class="line" id="dateLine"><label for="date">Fecha</label><input id="date" type="date"></div>
+      <div class="line" id="feeLine"><label for="fee">Comisión (€)</label><input id="fee" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div class="line" id="qtyLine"><label for="qty">Participaciones</label><input id="qty" inputmode="decimal" autocomplete="off"></div>
+      <div class="line" id="dayLine"><label for="day">Día del mes</label><input id="day" inputmode="numeric" autocomplete="off" maxlength="2"></div>
+      <p class="muted" id="hint" aria-live="polite"></p>
+      <label class="line switch" id="repeatLine"><span>Repetir cada mes<small id="repeatInfo"></small></span><input type="checkbox" id="repeat" role="switch"></label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="primary wide" id="save">Guardar</button>
+      <button type="button" class="text wide" id="pause" hidden></button>
+      <button type="button" class="text wide down" id="del" hidden>Borrar</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="adjSheet" aria-labelledby="adjTitle">
+  <form id="adjForm" novalidate>
+    <div class="dhead"><h2 id="adjTitle">Cuadrar con Trade Republic</h2><button type="button" class="text" id="adjClose">Cerrar</button></div>
+    <p class="muted" id="adjInfo"></p>
+    <div class="big"><input id="adjValue" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Valor en Trade Republic, en euros"><span aria-hidden="true">€</span></div>
+    <p class="error" id="adjError" role="alert"></p>
+    <button class="primary wide">Cuadrar</button>
+    <button type="button" class="text wide down" id="adjClear">Quitar ajuste</button>
+  </form>
+</dialog>
+<dialog id="copySheet" aria-labelledby="copyTitle">
+  <form id="copyForm" novalidate>
+    <div class="dhead"><h2 id="copyTitle">Recuperar copia</h2><button type="button" class="text" id="copyClose">Cerrar</button></div>
+    <label class="muted" for="copyText">Pega aquí el texto de la copia o elige el archivo.</label>
+    <textarea id="copyText" rows="6" autocomplete="off" spellcheck="false" placeholder='{"ops": …}'></textarea>
+    <label class="soft filepick">Elegir archivo<input id="copyFile" type="file" accept=".json,application/json,text/plain" class="sr"></label>
+    <p class="error" id="copyError" role="alert"></p>
+    <button class="primary wide">Recuperar</button>
+  </form>
+</dialog>
+</body>
+</html>
