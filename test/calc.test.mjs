@@ -74,16 +74,15 @@ test('balance: las cuentas del periodo cuadran y dicen de qué día parten', () 
   assert.equal(g.items[0].periods.month.since, '2026-02-28'); assert.equal(g.items[0].periods.all.since, null);
 });
 test('guardado: valida, detecta cambios más recientes y la copia se recupera igual', async () => {
-  const d = save({ rev: 0, ops: [op({ fee: 1 })], plans: [plan({ next: '2099-01' })], adjust: { A: 0.99 } });
+  const d = await save({ rev: 0, ops: [op({ fee: 1 })], plans: [plan({ next: '2099-01' })], adjust: { A: 0.99 } });
   assert.equal(d.rev, 1);
-  assert.throws(() => save({ rev: 0, ops: [], plans: [] }), /recientes/);
-  const copy = exportCopy();
-  save({ rev: 1, ops: [], plans: [] });
-  importCopy(copy);
-  assert.equal(exportCopy(), copy); assert.equal((await load()).ops[0].fee, 1);
-  importCopy('Aquí tienes:\n' + copy.replace(/"/g, '\u201d') + '\nfin'); assert.equal(exportCopy(), copy);
-  assert.throws(() => importCopy('hola'), /no se puede leer/);
+  await assert.rejects(save({ rev: 0, ops: [], plans: [] }), /recientes/);
+  const copy = exportCopy(await load()), now = async () => exportCopy(await load());
+  await save({ rev: 1, ops: [], plans: [] });
+  await importCopy('Aquí tienes:\n' + copy.replace(/"/g, '\u201d') + '\nfin');
+  assert.equal(await now(), copy); assert.equal((await load()).ops[0].fee, 1);
+  await assert.rejects(importCopy('hola'), /no se puede leer/);
   assert.throws(() => validate({ ops: [op({ amount: 0 })], plans: [] }));
   assert.throws(() => validate({ ops: [op({})], plans: [], adjust: { A: 2 } }));
-  assert.equal(exportCopy(), copy);
+  assert.equal(await now(), copy);
 });

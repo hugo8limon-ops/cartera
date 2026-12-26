@@ -33,6 +33,14 @@ let period = (() => { try { return localStorage.getItem('periodo'); } catch { re
 if (!c.PERIODS.includes(period)) period = 'all';
 const setPeriod = (k) => { period = k; try { localStorage.setItem('periodo', k); } catch {} render(); };
 
+let toastTimer;
+function toast(t) {
+  $('toast').textContent = t; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2500);
+}
+// En iPhone, lo guardado en Safari y lo guardado en la app del icono van por separado.
+const inSafari = () => navigator.standalone === false;
+const safariNote = () => (inSafari() ? '<p class="why card box">Estás en Safari, no en la app. Lo que guardes aquí no aparecerá en el icono de tu pantalla de inicio: ábrela desde el icono.</p>' : '');
 const notice = (t) => { $('notice').textContent = t || ''; $('notice').hidden = !t; };
 
 async function refresh() {
@@ -52,7 +60,7 @@ async function refresh() {
   if (data) { render(); if (first) enter(); } else $('view').innerHTML = '<button class="primary" data-retry>Reintentar</button>';
 }
 async function save(changes) {
-  try { data = store.save({ ...data, ...changes }); }
+  try { data = await store.save({ ...data, ...changes }); toast('Guardado en este móvil'); }
   catch (e) { if (e.status === 409) { data = await store.load(); render(); } throw e; }
   refresh();
 }
@@ -106,7 +114,7 @@ const opRow = (o, withName) => `<button class="item" data-op="${esc(o.id)}"><spa
 
 function home() {
   if (!data.ops.length) {
-    return `<h1>Mis inversiones</h1><p class="total" style="margin:28px 0 12px">Añade tu primera inversión</p>
+    return `${safariNote()}<h1>Mis inversiones</h1><p class="total" style="margin:28px 0 12px">Añade tu primera inversión</p>
       <p class="muted">Dime en qué has invertido, cuánto y cuándo. Yo calculo cuánto ganas o pierdes.</p>
       <section class="card box" style="margin-top:28px"><h3 style="margin-top:4px">¿Ya tenías inversiones apuntadas?</h3>
       <p class="muted">Copia el texto de tu copia y pulsa el botón. Si el móvil pregunta, elige Pegar.</p>
@@ -173,7 +181,7 @@ function contributions() {
       : '<p class="muted">Aún no tienes ninguno. Al añadir una inversión, activa «Repetir cada mes» y se apuntará sola.</p>'}
     ${months.length ? `<h2>Mes a mes</h2><section class="card"><table><tbody>${months.map(([m, v]) => `<tr><th scope="row">${monthF(m)}</th><td>${eurF.format(v)}</td></tr>`).join('')}</tbody></table></section>
     <h2>Todas las operaciones</h2><section class="card">${[...data.ops].sort(c.byDate).reverse().map((o) => opRow(o, true)).join('')}</section>` : ''}
-    <h2>Copia de seguridad</h2><p class="muted after">Tus inversiones se guardan solo en este dispositivo. Guarda una copia de vez en cuando por si cambias de móvil.</p>
+    <h2>Copia de seguridad</h2><p class="muted after">Tus inversiones se guardan solo en este dispositivo. Guarda una copia de vez en cuando por si cambias de móvil.${data.savedAt ? ` Último guardado: ${new Date(data.savedAt).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.` : ''}</p>
     <div class="two"><button class="soft" data-copy="out">Guardar copia</button><button class="soft" data-copy="in">Recuperar copia</button></div>`;
 }
 
@@ -351,25 +359,25 @@ $('del').onclick = () => {
 };
 
 async function saveCopy() {
-  const f = new File([store.exportCopy()], `inversiones-${today()}.json`, { type: 'application/json' });
+  const f = new File([store.exportCopy(data)], `inversiones-${today()}.json`, { type: 'application/json' });
   if (navigator.canShare?.({ files: [f] })) { try { return await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(f); a.download = f.name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 function openCopy(text = '', error = '') { $('copyText').value = text; $('copyError').textContent = error; $('copySheet').showModal(); }
-function restore(text) { data = store.importCopy(text); location.hash = '#/'; refresh(); }
+async function restore(text) { data = await store.importCopy(text); toast('Inversiones guardadas en este móvil'); location.hash = '#/'; refresh(); }
 async function pasteCopy() {
   let text;
   try { text = await navigator.clipboard.readText(); } catch { return openCopy(); }
-  try { restore(text); } catch { openCopy('', 'Lo que tienes copiado no es tu copia. Cópiala del chat y pégala aquí.'); }
+  try { await restore(text); } catch { openCopy('', 'Lo que tienes copiado no es tu copia. Cópiala del chat y pégala aquí.'); }
 }
 $('copyFile').onchange = async (e) => { const f = e.target.files[0]; if (f) $('copyText').value = await f.text(); e.target.value = ''; };
 $('copyClose').onclick = () => $('copySheet').close();
-$('copyForm').onsubmit = (e) => {
+$('copyForm').onsubmit = async (e) => {
   e.preventDefault();
   if (data.ops.length && !confirm('Esto sustituye las inversiones que hay ahora en este dispositivo. ¿Continuar?')) return;
-  try { restore($('copyText').value); $('copySheet').close(); }
+  try { await restore($('copyText').value); $('copySheet').close(); }
   catch (err) { $('copyError').textContent = err.message; }
 };
 

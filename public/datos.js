@@ -41,32 +41,72 @@ export function validate(d) {
   return { ops, plans, adjust };
 }
 
-const read = () => ({ rev: 0, ops: [], plans: [], adjust: {}, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') });
-function write(d) {
-  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { throw new Error('No se ha podido guardar en este dispositivo.'); }
-  navigator.storage?.persist?.().catch(() => {});
-  return d;
+/* ---------- Guardado ----------
+   Todo se guarda por duplicado (localStorage e IndexedDB). Al abrir se usa la copia más reciente
+   y se repara la otra, así que perder una de las dos no borra nada. */
+const EMPTY = { rev: 0, savedAt: 0, ops: [], plans: [], adjust: {} };
+const usable = (d) => (d && Array.isArray(d.ops) ? { ...EMPTY, ...d } : null);
+const fromLocal = () => { try { return usable(JSON.parse(localStorage.getItem(KEY))); } catch { return null; } };
+
+function base(mode, work) {
+  return new Promise((ok, fail) => {
+    const timer = setTimeout(() => fail(new Error('tiempo')), 4000), end = (f) => (v) => { clearTimeout(timer); f(v); };
+    const open = indexedDB.open('inversiones', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('datos');
+    open.onerror = end(() => fail(open.error));
+    open.onsuccess = () => {
+      const db = open.result, tx = db.transaction('datos', mode, { durability: 'strict' }), req = work(tx.objectStore('datos'));
+      // Se da por bueno cuando ha terminado de escribirse, no antes.
+      tx.oncomplete = end(() => { db.close(); ok(req.result); });
+      tx.onabort = tx.onerror = end(() => { db.close(); fail(tx.error); });
+    };
+  });
 }
-export function save(d) {
-  const clean = validate(d), { rev } = read();
+const toLocal = (d) => { const t = JSON.stringify(d); localStorage.setItem(KEY, t); if (localStorage.getItem(KEY) !== t) throw new Error('local'); };
+const toBase = (d) => base('readwrite', (o) => o.put(d, KEY));
+
+async function read() {
+  const a = fromLocal(), b = usable(await base('readonly', (o) => o.get(KEY)).catch(() => null));
+  const best = !a ? b : !b ? a : b.savedAt > a.savedAt || (b.savedAt === a.savedAt && b.rev > a.rev) ? b : a;
+  if (!best) return { ...EMPTY };
+  if (a?.savedAt !== best.savedAt || a?.rev !== best.rev) try { toLocal(best); } catch {}
+  if (b?.savedAt !== best.savedAt || b?.rev !== best.rev) await toBase(best).catch(() => {});
+  return best;
+}
+async function write(d) {
+  const next = { ...d, savedAt: Date.now() };
+  const done = await Promise.allSettled([(async () => toLocal(next))(), toBase(next)]);
+  if (done.every((x) => x.status === 'rejected')) throw new Error('No se ha podido guardar en este móvil. Si usas el modo privado, abre la app en una ventana normal.');
+  navigator.storage?.persist?.().catch(() => {});
+  return next;
+}
+// Los cambios van de uno en uno para que ninguno pise a otro.
+let queue = Promise.resolve();
+const inTurn = (work) => { const r = queue.then(work); queue = r.catch(() => {}); return r; };
+
+export const save = (d) => inTurn(async () => {
+  const clean = validate(d), { rev } = await read();
   if (d.rev !== rev) throw Object.assign(new Error('Había cambios más recientes y los he cargado. Vuelve a guardar.'), { status: 409 });
   return write({ rev: rev + 1, ...clean });
-}
+});
 export async function load() {
-  const d = read(), t = today();
+  const d = await inTurn(read), t = today();
   const due = [...new Set(d.plans.filter((p) => !p.paused && p.next <= t.slice(0, 7)).map((p) => p.symbol))];
   if (!due.length) return d;
-  const m = await market(due), now = read(), r = runPlans(now, m, t);
-  return r.changed ? write({ rev: now.rev + 1, ops: r.ops, plans: r.plans, adjust: now.adjust }) : now;
+  const m = await market(due);
+  return inTurn(async () => {
+    const now = await read(), r = runPlans(now, m, t);
+    return r.changed ? write({ rev: now.rev + 1, ops: r.ops, plans: r.plans, adjust: now.adjust }) : now;
+  });
 }
-export const exportCopy = () => { const { ops, plans, adjust } = read(); return JSON.stringify({ ops, plans, adjust }); };
-export function importCopy(text) {
+export const exportCopy = ({ ops, plans, adjust }) => JSON.stringify({ ops, plans, adjust });
+export const importCopy = (text) => inTurn(async () => {
   let d;
   // Al copiar desde un chat pueden colarse texto alrededor o comillas tipográficas.
   const clean = text.replace(/[\u201c\u201d]/g, '"').replace(/\u00a0/g, ' ');
   try { d = JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1)); } catch { throw new Error('Esa copia no se puede leer. Cópiala entera, desde la primera llave hasta la última.'); }
-  return write({ rev: read().rev + 1, ...validate(d) });
-}
+  return write({ rev: (await read()).rev + 1, ...validate(d) });
+});
 
 async function get(url, opts) {
   const r = await fetch(url, { signal: AbortSignal.timeout(12000), ...opts });
