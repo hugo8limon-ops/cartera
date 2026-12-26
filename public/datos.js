@@ -62,7 +62,9 @@ export async function load() {
 export const exportCopy = () => { const { ops, plans, adjust } = read(); return JSON.stringify({ ops, plans, adjust }); };
 export function importCopy(text) {
   let d;
-  try { d = JSON.parse(text.trim()); } catch { throw new Error('Esa copia no se puede leer. Cópiala entera, desde la primera llave hasta la última.'); }
+  // Al copiar desde un chat pueden colarse texto alrededor o comillas tipográficas.
+  const clean = text.replace(/[\u201c\u201d]/g, '"').replace(/\u00a0/g, ' ');
+  try { d = JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1)); } catch { throw new Error('Esa copia no se puede leer. Cópiala entera, desde la primera llave hasta la última.'); }
   return write({ rev: read().rev + 1, ...validate(d) });
 }
 

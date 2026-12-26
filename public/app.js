@@ -108,7 +108,10 @@ function home() {
   if (!data.ops.length) {
     return `<h1>Mis inversiones</h1><p class="total" style="margin:28px 0 12px">Añade tu primera inversión</p>
       <p class="muted">Dime en qué has invertido, cuánto y cuándo. Yo calculo cuánto ganas o pierdes.</p>
-      <button class="text" data-copy="in">Ya tengo una copia, recuperarla</button>`;
+      <section class="card box" style="margin-top:28px"><h3 style="margin-top:4px">¿Ya tenías inversiones apuntadas?</h3>
+      <p class="muted">Copia el texto de tu copia y pulsa el botón. Si el móvil pregunta, elige Pegar.</p>
+      <button class="primary wide" data-copy="paste">Pegar mis inversiones</button>
+      <button class="text wide" data-copy="in">Usar un archivo</button></section>`;
   }
   const t = today(), mk = c.adjusted(market, data.adjust), pf = c.portfolio(data.ops, mk, t), g = pf.periods[period];
   if (loading) return '<h1>Mis inversiones</h1><p class="muted" style="margin-top:16px">Consultando precios…</p>';
@@ -354,12 +357,19 @@ async function saveCopy() {
   a.href = URL.createObjectURL(f); a.download = f.name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+function openCopy(text = '', error = '') { $('copyText').value = text; $('copyError').textContent = error; $('copySheet').showModal(); }
+function restore(text) { data = store.importCopy(text); location.hash = '#/'; refresh(); }
+async function pasteCopy() {
+  let text;
+  try { text = await navigator.clipboard.readText(); } catch { return openCopy(); }
+  try { restore(text); } catch { openCopy('', 'Lo que tienes copiado no es tu copia. Cópiala del chat y pégala aquí.'); }
+}
 $('copyFile').onchange = async (e) => { const f = e.target.files[0]; if (f) $('copyText').value = await f.text(); e.target.value = ''; };
 $('copyClose').onclick = () => $('copySheet').close();
 $('copyForm').onsubmit = (e) => {
   e.preventDefault();
   if (data.ops.length && !confirm('Esto sustituye las inversiones que hay ahora en este dispositivo. ¿Continuar?')) return;
-  try { data = store.importCopy($('copyText').value); $('copySheet').close(); location.hash = '#/'; refresh(); }
+  try { restore($('copyText').value); $('copySheet').close(); }
   catch (err) { $('copyError').textContent = err.message; }
 };
 
@@ -398,7 +408,8 @@ $('view').onclick = (e) => {
   else if (more) { open('new', null, pickOf(data.ops.find((o) => o.symbol === more))); }
   else if (adjust) openAdjust(adjust);
   else if (copy === 'out') saveCopy();
-  else if (copy === 'in') { $('copyText').value = $('copyError').textContent = ''; $('copySheet').showModal(); }
+  else if (copy === 'in') openCopy();
+  else if (copy === 'paste') pasteCopy();
   else if ('retry' in b.dataset) refresh();
 };
 // Con el desplegable del balance abierto no se repinta, para que no se cierre solo.

@@ -81,6 +81,7 @@ test('guardado: valida, detecta cambios más recientes y la copia se recupera ig
   save({ rev: 1, ops: [], plans: [] });
   importCopy(copy);
   assert.equal(exportCopy(), copy); assert.equal((await load()).ops[0].fee, 1);
+  importCopy('Aquí tienes:\n' + copy.replace(/"/g, '\u201d') + '\nfin'); assert.equal(exportCopy(), copy);
   assert.throws(() => importCopy('hola'), /no se puede leer/);
   assert.throws(() => validate({ ops: [op({ amount: 0 })], plans: [] }));
   assert.throws(() => validate({ ops: [op({})], plans: [], adjust: { A: 2 } }));
