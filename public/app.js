@@ -44,6 +44,7 @@ const safariNote = () => (inSafari() ? '<p class="why card box">Estás en Safari
 const notice = (t) => { $('notice').textContent = t || ''; $('notice').hidden = !t; };
 
 async function refresh() {
+  if (!data) try { data = store.peek(); render(); } catch { data = null; }
   try {
     data = await store.load();
     const symbols = [...new Set(data.ops.map((o) => o.symbol))];
@@ -197,6 +198,11 @@ function render() {
   if (key) $('view').querySelector(key)?.focus({ preventScroll: true });
 }
 /* ---------- Cabecera con el anillo 3D ---------- */
+// Si la app se cerró de golpe mientras preparaba el anillo, la siguiente vez abre sin él.
+const mark = (on) => { try { on ? localStorage.setItem('anillo', '1') : localStorage.removeItem('anillo'); } catch {} };
+const ringCrashed = (() => { try { return !!localStorage.getItem('anillo'); } catch { return false; } })();
+mark(false);
+addEventListener('pagehide', () => mark(false));
 let hero = null, ring = null, ringState = '', shown = 0, tween = 0;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function paintHero() {
@@ -211,8 +217,10 @@ function paintHero() {
   count(pf.value);
   const items = pf.items.filter((x) => x.value > 0).map((x) => ({ id: x.symbol, share: x.value / pf.value, color: colorOf(x.symbol) }));
   if (ring) ring.set(items);
+  else if (!ringState && ringCrashed) { ringState = 'sin 3D'; $('hero').classList.add('flat'); }
   else if (!ringState) {
     ringState = 'cargando';
+    mark(true); setTimeout(() => mark(false), 4000);
     import('./ring.js').then(({ createRing }) => {
       ring = createRing($('ring'), (id) => { location.hash = '#/i/' + encodeURIComponent(id); });
       paintHero();
@@ -442,4 +450,7 @@ setInterval(async () => {
   if (!document.querySelector('dialog[open]')) render();
 }, 5000);
 refresh();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+window.appLista = true;
+document.getElementById('fallo')?.remove();
+// Retira de este móvil el modo sin conexión de las primeras versiones.
+navigator.serviceWorker?.getRegistrations?.().then((all) => all.filter((r) => r.scope === new URL('./', location.href).href).forEach((r) => r.unregister())).catch(() => {});

@@ -54,19 +54,22 @@ function base(mode, work) {
     const open = indexedDB.open('inversiones', 1);
     open.onupgradeneeded = () => open.result.createObjectStore('datos');
     open.onerror = end(() => fail(open.error));
-    open.onsuccess = () => {
+    open.onsuccess = () => { try {
       const db = open.result, tx = db.transaction('datos', mode, { durability: 'strict' }), req = work(tx.objectStore('datos'));
       // Se da por bueno cuando ha terminado de escribirse, no antes.
       tx.oncomplete = end(() => { db.close(); ok(req.result); });
       tx.onabort = tx.onerror = end(() => { db.close(); fail(tx.error); });
-    };
+    } catch (e) { end(fail)(e); } };
   });
 }
 const toLocal = (d) => { const t = JSON.stringify(d); localStorage.setItem(KEY, t); if (localStorage.getItem(KEY) !== t) throw new Error('local'); };
 const toBase = (d) => base('readwrite', (o) => o.put(d, KEY));
 
 async function read() {
-  const a = fromLocal(), b = usable(await base('readonly', (o) => o.get(KEY)).catch(() => null));
+  const a = fromLocal();
+  let b = null;
+  // Si no se puede leer, se dice: nunca se enseña una cartera vacía por un fallo de lectura.
+  try { if (globalThis.indexedDB) b = usable(await base('readonly', (o) => o.get(KEY))); } catch { if (!a) throw new Error('No he podido leer tus inversiones. Cierra la app y vuelve a abrirla.'); }
   const best = !a ? b : !b ? a : b.savedAt > a.savedAt || (b.savedAt === a.savedAt && b.rev > a.rev) ? b : a;
   if (!best) return { ...EMPTY };
   if (a?.savedAt !== best.savedAt || a?.rev !== best.rev) try { toLocal(best); } catch {}
@@ -83,6 +86,9 @@ async function write(d) {
 // Los cambios van de uno en uno para que ninguno pise a otro.
 let queue = Promise.resolve();
 const inTurn = (work) => { const r = queue.then(work); queue = r.catch(() => {}); return r; };
+
+// Lo guardado, al instante, para pintar la pantalla sin esperar a nada.
+export const peek = fromLocal;
 
 export const save = (d) => inTurn(async () => {
   const clean = validate(d), { rev } = await read();

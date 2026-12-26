@@ -6,6 +6,31 @@
 <title>Mis inversiones</title>
 <meta name="theme-color" content="#090c12">
 <meta name="robots" content="noindex, nofollow">
+<style>html{background:#090c12;color:#f4f6fb}</style>
+<script>
+// Si algo impide arrancar, se explica en pantalla en vez de dejarla vacía.
+(function () {
+  var why = '';
+  function show() {
+    if (window.appLista || document.getElementById('fallo') || !document.body) return;
+    var d = document.createElement('div');
+    d.id = 'fallo';
+    d.style.cssText = 'position:fixed;inset:0;z-index:9;padding:80px 24px;background:#090c12;color:#f4f6fb;font:17px/1.5 system-ui';
+    d.innerHTML = '<p style="font-size:24px;font-weight:600;margin:0 0 12px">La app no ha podido abrirse</p><p>Tus inversiones siguen guardadas en este móvil. No borres el icono.</p><button style="font:600 17px system-ui;padding:14px 24px;border:0;border-radius:26px;background:#4d7dff;color:#fff">Volver a intentarlo</button><p id="falloPor" style="font-size:13px;opacity:.7"></p>';
+    d.querySelector('button').onclick = function () { location.reload(); };
+    document.body.appendChild(d);
+    document.getElementById('falloPor').textContent = why || 'Está tardando demasiado en cargar.';
+  }
+  addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'SCRIPT') why = 'No se ha descargado: ' + t.src.split('/').pop();
+    else if (e.message) why = e.message + ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')';
+    else return;
+    setTimeout(show, 1500);
+  }, true);
+  setTimeout(show, 10000);
+})();
+</script>
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="apple-mobile-web-app-title" content="Inversiones">
 <link rel="manifest" href="./manifest.webmanifest">
